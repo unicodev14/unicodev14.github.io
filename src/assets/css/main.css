@@ -1,0 +1,340 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", monospace !important;
+}
+
+/* Backward compatibility for any remaining font-robot class */
+.font-robot {
+  font-family: "JetBrains Mono", monospace !important;
+}
+
+body {
+  background-color: #090d16;
+  color: #94a3b8;
+  overflow-x: hidden;
+}
+
+.text-light {
+  color: #f1f5f9;
+}
+
+.text-muted {
+  color: #94a3b8;
+}
+
+.app {
+  background-color: #090d16;
+  color: #94a3b8;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Ambient Cursor Spotlight */
+.cursor-spotlight {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, -9999px) var(--mouse-y, -9999px),
+    rgba(56, 189, 248, 0.07),
+    transparent 80%
+  );
+}
+
+/* Ambient static glow backgrounds */
+.ambient-glow-top {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 900px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(99, 102, 241, 0.05) 50%, transparent 80%);
+  pointer-events: none;
+  filter: blur(80px);
+  z-index: 0;
+}
+
+.section {
+  min-height: auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Modern Glass Navbar */
+.nav-glass {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(9, 13, 22, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+/* Bento Card System */
+.bento-card {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.6), 0 0 24px -6px rgba(56, 189, 248, 0.15);
+}
+
+.project-card {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.6), 0 0 24px -6px rgba(56, 189, 248, 0.15);
+}
+
+/* Badge pulse */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #10b981;
+  position: relative;
+}
+
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  background-color: #10b981;
+  opacity: 0.6;
+  animation: pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.sosmed--left {
+  left: 2rem;
+  position: fixed;
+  bottom: 0;
+  z-index: 40;
+}
+
+/* ==========================================================================
+   Light Mode Theme Overrides
+   ========================================================================== */
+
+.light-theme,
+body.light-theme {
+  background-color: #f8fafc;
+  color: #475569;
+}
+
+.light-theme {
+  background-color: #f8fafc;
+  color: #475569;
+}
+
+.light-theme .text-light,
+.light-theme h1,
+.light-theme h2,
+.light-theme h3 {
+  color: #0f172a;
+}
+
+.light-theme .text-muted,
+.light-theme p {
+  color: #475569;
+}
+
+.light-theme .text-gray-200 {
+  color: #1e293b;
+}
+
+.light-theme .text-gray-300 {
+  color: #334155;
+}
+
+.light-theme .text-gray-400 {
+  color: #64748b;
+}
+
+.light-theme .text-gray-500,
+.light-theme .copyright-text {
+  color: #64748b;
+}
+
+/* Projects Carousel */
+.carousel-mask {
+  mask-image: linear-gradient(to right, transparent 0%, black 4%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 92%, transparent 100%);
+}
+
+.carousel-track {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Glass Navbar in Light Mode */
+.light-theme .nav-glass {
+  background: rgba(248, 250, 252, 0.85);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.light-theme .nav-glass a.text-gray-300,
+.light-theme .theme-toggle-btn {
+  color: #334155;
+}
+
+.light-theme .nav-glass a.text-gray-300:hover,
+.light-theme .theme-toggle-btn:hover {
+  color: #0f172a;
+}
+
+.light-theme .nav-glass div.md\:hidden.bg-gray-900\/95,
+.light-theme .mobile-drawer {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.light-theme .mobile-pill-btn {
+  background-color: rgba(241, 245, 249, 0.85);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+.light-theme .mobile-nav-link {
+  color: #334155;
+  border-color: rgba(15, 23, 42, 0.06);
+}
+
+.light-theme .mobile-nav-link:hover {
+  background-color: rgba(241, 245, 249, 0.8);
+  color: #0f172a;
+}
+
+/* Bento & Project Card */
+.light-theme .bento-card,
+.light-theme .project-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+}
+
+.light-theme .bento-card:hover,
+.light-theme .project-card:hover {
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.12), 0 0 20px -4px rgba(56, 189, 248, 0.15);
+}
+
+/* Ambient glow & spotlight adapt */
+.light-theme .cursor-spotlight {
+  background: radial-gradient(
+    600px circle at var(--mouse-x, -9999px) var(--mouse-y, -9999px),
+    rgba(56, 189, 248, 0.12),
+    transparent 80%
+  );
+}
+
+.light-theme .ambient-glow-top {
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, rgba(99, 102, 241, 0.08) 50%, transparent 80%);
+  opacity: 0.7;
+}
+
+/* Skill items in Light Mode */
+.light-theme .skill-card .bg-gray-900\/40 {
+  background-color: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.light-theme .skill-card .bg-gray-900\/40:hover {
+  border-color: #cbd5e1;
+}
+
+.light-theme .skill-card .iconify.text-gray-400 {
+  color: #3b82f6;
+}
+
+/* Project card elements in light mode */
+.light-theme .project-card .bg-gray-900 {
+  background-color: #e2e8f0;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.light-theme .project-card .bg-gray-800\/80 {
+  background-color: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #0284c7;
+}
+
+/* Border dividers and lines */
+.light-theme .h-px.bg-gray-800,
+.light-theme .border-gray-800,
+.light-theme .border-gray-800\/80,
+.light-theme .border-t.border-gray-800\/80,
+.light-theme .sosmed-line {
+  background-color: #e2e8f0;
+  border-color: #e2e8f0;
+}
+
+/* Secondary Action Buttons */
+.light-theme .border-gray-700.bg-gray-800\/40 {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+.light-theme .border-gray-700.bg-gray-800\/40:hover {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+/* Social icons in Light Mode */
+.light-theme .sosmed-item {
+  color: #64748b;
+}
+
+.light-theme .sosmed-item:hover {
+  color: #2563eb;
+}
