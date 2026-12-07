@@ -167,6 +167,7 @@
 <script>
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import velloImg from '@/assets/1.png';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -187,7 +188,7 @@ export default {
             'Tailwind CSS',
             'Docker',
           ],
-          image: require('@/assets/1.png'),
+          image: velloImg,
           link: '',
         },
         {
