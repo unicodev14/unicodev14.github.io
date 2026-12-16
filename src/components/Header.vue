@@ -22,7 +22,7 @@
       <p
         class="hero-anim max-w-2xl text-base md:text-lg text-gray-300 leading-relaxed"
       >
-        Frontend-focused Fullstack Developer with 7+ years of experience
+        Frontend-focused Fullstack Developer with 6+ years of experience
         building enterprise banking applications, customer-facing web platforms,
         and internal operational systems across Fintech and Supply Chain
         industries.

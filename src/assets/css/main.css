@@ -215,8 +215,18 @@ body.light-theme {
 
 /* Projects Carousel */
 .carousel-mask {
-  mask-image: linear-gradient(to right, transparent 0%, black 4%, black 92%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 92%, transparent 100%);
+  --mask-left: black;
+  --mask-right: black;
+  mask-image: linear-gradient(to right, var(--mask-left) 0%, black 4%, black 92%, var(--mask-right) 100%);
+  -webkit-mask-image: linear-gradient(to right, var(--mask-left) 0%, black 4%, black 92%, var(--mask-right) 100%);
+}
+
+.carousel-mask.fade-left {
+  --mask-left: transparent;
+}
+
+.carousel-mask.fade-right {
+  --mask-right: transparent;
 }
 
 .carousel-track {

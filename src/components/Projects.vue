@@ -24,7 +24,7 @@
         <button
           type="button"
           @click="slidePrev"
-          :disabled="currentIndex === 0"
+          :disabled="atStart"
           class="p-2.5 rounded-full border border-gray-700/80 bg-gray-800/60 text-gray-300 hover:text-white hover:border-blue-400 hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
           aria-label="Previous project"
         >
@@ -37,7 +37,7 @@
         <button
           type="button"
           @click="slideNext"
-          :disabled="currentIndex >= maxIndex"
+          :disabled="atEnd"
           class="p-2.5 rounded-full border border-gray-700/80 bg-gray-800/60 text-gray-300 hover:text-white hover:border-blue-400 hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
           aria-label="Next project"
         >
@@ -51,7 +51,10 @@
     </div>
 
     <!-- Carousel Container with Edge Blur/Fade Mask -->
-    <div class="relative carousel-mask">
+    <div
+      class="relative carousel-mask"
+      :class="{ 'fade-left': !atStart, 'fade-right': !atEnd }"
+    >
       <div
         ref="track"
         @scroll="handleScroll"
@@ -60,7 +63,7 @@
         <article
           v-for="(project, i) in projects"
           :key="i"
-          class="project-card flex-none w-72 sm:w-80 md:w-[320px] flex flex-col justify-between group snap-start"
+          class="project-card flex-none w-72 sm:w-80 md:w-[320px] min-h-[430px] flex flex-col justify-between group snap-start"
         >
           <div>
             <!-- Thumbnail preview with overlay -->
@@ -76,18 +79,21 @@
               ></div>
             </div>
 
-            <div class="p-6">
+            <div class="p-6 flex flex-col min-h-[210px]">
               <h3
                 class="text-xl font-bold text-light mb-2 group-hover:text-blue-400 transition-colors"
               >
                 {{ project.title }}
               </h3>
-              <p class="text-sm text-gray-400 leading-relaxed mb-4">
+              <p
+                v-if="project.description"
+                class="text-sm text-gray-400 leading-relaxed mb-4"
+              >
                 {{ project.description }}
               </p>
 
               <!-- Tech Tags -->
-              <div class="flex flex-wrap gap-1.5 mb-4">
+              <div class="flex flex-wrap gap-1.5 mb-1">
                 <span
                   v-for="(tech, tIdx) in project.tags"
                   :key="tIdx"
@@ -121,17 +127,17 @@
     <!-- Pagination Dots & Status -->
     <div class="mt-6 flex items-center justify-center space-x-2">
       <button
-        v-for="(_, idx) in projects"
+        v-for="idx in pageCount"
         :key="idx"
         type="button"
-        @click="scrollToIndex(idx)"
+        @click="scrollToIndex(idx - 1)"
         class="h-2 rounded-full transition-all duration-300 focus:outline-none"
         :class="
-          currentIndex === idx
+          currentIndex === idx - 1
             ? 'w-8 bg-blue-400'
             : 'w-2 bg-gray-700 hover:bg-gray-600'
         "
-        :aria-label="`Go to project ${idx + 1}`"
+        :aria-label="`Go to slide ${idx}`"
       ></button>
     </div>
 
@@ -176,6 +182,9 @@ export default {
   data() {
     return {
       currentIndex: 0,
+      maxIndex: 0,
+      atStart: true,
+      atEnd: false,
       projects: [
         {
           title: 'VELLO Portal',
@@ -243,11 +252,18 @@ export default {
     };
   },
   computed: {
-    maxIndex() {
-      return Math.max(0, this.projects.length - 1);
+    pageCount() {
+      return this.maxIndex + 1;
     },
   },
   mounted() {
+    this.$nextTick(() => {
+      this.updateCarouselState();
+    });
+    window.addEventListener('resize', this.updateCarouselState, {
+      passive: true,
+    });
+
     if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
       return;
     }
@@ -275,12 +291,31 @@ export default {
       },
     });
   },
+  beforeDestroy() {
+    window.removeEventListener('resize', this.updateCarouselState);
+  },
   methods: {
     getStepWidth() {
       const track = this.$refs.track;
       if (!track) return 320;
       const card = track.querySelector('.project-card');
       return card ? card.offsetWidth + 24 : 320;
+    },
+    updateCarouselState() {
+      const track = this.$refs.track;
+      if (!track) return;
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const step = this.getStepWidth();
+      const maxIndex = Math.max(0, Math.round(maxScroll / step));
+      const atStart = track.scrollLeft <= 1;
+      const atEnd = track.scrollLeft >= maxScroll - 1;
+      let current = Math.round(track.scrollLeft / step);
+      if (atEnd) current = maxIndex;
+      if (atStart) current = 0;
+      this.maxIndex = maxIndex;
+      this.atStart = atStart;
+      this.atEnd = atEnd;
+      this.currentIndex = Math.min(Math.max(0, current), maxIndex);
     },
     slidePrev() {
       const track = this.$refs.track;
@@ -298,11 +333,7 @@ export default {
       track.scrollTo({ left: idx * this.getStepWidth(), behavior: 'smooth' });
     },
     handleScroll() {
-      const track = this.$refs.track;
-      if (!track) return;
-      const step = this.getStepWidth();
-      const current = Math.round(track.scrollLeft / step);
-      this.currentIndex = Math.min(Math.max(0, current), this.maxIndex);
+      this.updateCarouselState();
     },
   },
 };
